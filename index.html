@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Cobertura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 20px;
+    }
+    .contenedor {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      background: #0077ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+    .resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h2>📏 Calculadora de Cobertura de Cintas</h2>
+    <label for="cintas">Longitud de cintas (m):</label>
+    <input type="number" id="cintas" step="0.01" placeholder="Ej: 12.5">
+
+    <label for="vehiculo">Longitud del vehículo (m):</label>
+    <input type="number" id="vehiculo" step="0.01" placeholder="Ej: 4.2">
+
+    <button onclick="calcular()">Calcular porcentaje</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const cintas = parseFloat(document.getElementById('cintas').value);
+      const vehiculo = parseFloat(document.getElementById('vehiculo').value);
+      const resultado = document.getElementById('resultado');
+
+      if (isNaN(cintas) || isNaN(vehiculo) || vehiculo <= 0) {
+        resultado.innerHTML = "⚠️ Por favor, ingresa valores válidos.";
+        return;
+      }
+
+      const porcentaje = (cintas / vehiculo) * 100;
+      resultado.innerHTML = `la longitud del vehiculo <strong>${vehiculo.toFixed(2)} Metros</strong> longitud de las cintas laterales <strong>${cintas.toFixed(2)} Metros</strong>, Las cintas cubren el <strong>${porcentaje.toFixed(2)}%</strong> del vehículo.`;
+    }
+  </script>
+</body>
+</html>
